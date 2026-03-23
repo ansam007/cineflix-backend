@@ -4,12 +4,17 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 const app = express();
 
+//app.use(cors()); // This tells the browser: "Accept requests from any frontend!"
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL, // This tells it to look at your Render setting!
+    credentials: true,
+  }),
+);
 
-app.use(cors()); // This tells the browser: "Accept requests from any frontend!"
 app.use(express.json()); // Tells the waiter how to read JSON data from the frontend
 app.use("/api/auth", require("./routes/auth")); // Plugs in our new registration system
-app.use("/api/content", require("./routes/content")); 
-
+app.use("/api/content", require("./routes/content"));
 
 // --- THE VAULT CONNECTION ---
 mongoose
